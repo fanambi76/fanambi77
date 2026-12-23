@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #121115;
+  --color-panel: #18161e;
+  --color-line: #3b2b63;
+  --color-paper: #f3f1f8;
+  --color-mute: #aba5bc;
+  --color-violet: #7c3aed;
+  --color-accent: #a78bfa;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root[data-theme="light"] {
+  --color-ink: #faf9fd;
+  --color-panel: #ffffff;
+  --color-line: #d9ccfa;
+  --color-paper: #1d1a27;
+  --color-mute: #5d5870;
+  --color-accent: #6d28d9;
+  color-scheme: light;
+}
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.wheel { animation: wheel 1.6s ease-in-out infinite; }
+@keyframes wheel { from { transform: translateY(0); opacity: 1; } to { transform: translateY(14px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
