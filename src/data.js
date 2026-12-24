@@ -1,4 +1,4 @@
-import photo from './assets/photo.jpg'
+import photo from './assets/photo-ronde.jpg'
 import cvFr from './assets/CV-Fanambinantsoa-Haja-FR.pdf'
 import cvEn from './assets/CV-Fanambinantsoa-Haja-EN.pdf'
 
@@ -23,7 +23,7 @@ export const ui = {
     nav: { about: 'À propos', skills: 'Compétences', lab: 'Mon lab', projects: 'Projets', education: 'Formation', contact: 'Contact' },
     available: 'Disponible pour un stage',
     intro: 'Étudiant en réseaux informatiques et télécommunications, je m’entraîne à détecter, trier et documenter des alertes de sécurité dans mon propre lab Wazuh.',
-    contactBtn: 'Me contacter', projectsBtn: 'Voir mes projets', cvBtn: 'Télécharger mon CV', scroll: 'Faites défiler',
+    contactBtn: 'Me contacter', projectsBtn: 'Voir mes projets', cvBtn: 'Télécharger mon CV', cvFr: 'CV Français', cvEn: 'CV Anglais', scroll: 'Faites défiler',
     aboutTitle: 'À propos',
     about: [
       'Je vise un stage de SOC Analyst N1 à Antananarivo pour apprendre le travail d’un SOC aux côtés d’une équipe.',
@@ -45,7 +45,7 @@ export const ui = {
     nav: { about: 'About', skills: 'Skills', lab: 'My lab', projects: 'Projects', education: 'Education', contact: 'Contact' },
     available: 'Available for an internship',
     intro: 'Computer networks and telecommunications student. I practise detecting, triaging and documenting security alerts in my own Wazuh lab.',
-    contactBtn: 'Contact me', projectsBtn: 'View projects', cvBtn: 'Download my CV', scroll: 'Scroll to explore',
+    contactBtn: 'Contact me', projectsBtn: 'View projects', cvBtn: 'Download my CV', cvFr: 'French CV', cvEn: 'English CV', scroll: 'Scroll to explore',
     aboutTitle: 'About me',
     about: [
       'I am looking for a Tier 1 SOC Analyst internship in Antananarivo, to learn SOC work alongside a team.',
@@ -70,6 +70,7 @@ export const skills = [
   { icon: 'logs', title: { fr: 'Logs et télémétrie', en: 'Logs and telemetry' }, items: ['auditd', 'Sysmon for Linux', 'Grafana Loki', 'Promtail'] },
   { icon: 'network', title: { fr: 'Systèmes et réseau', en: 'Systems and networking' }, items: ['Linux (Debian, Kali)', 'DHCP', 'VLAN', 'VLSM', 'UFW', 'Fail2Ban'] },
   { icon: 'code', title: { fr: 'Scripts et automatisation', en: 'Scripting and automation' }, items: ['Python', 'Bash', 'Docker', 'Ansible', 'Terraform', 'Git'] },
+  { icon: 'robot', title: { fr: 'Assistants virtuels (IA)', en: 'AI assistants' }, items: ['Claude', 'Grok'] },
 ]
 
 export const alerts = [

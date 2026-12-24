@@ -23,7 +23,8 @@
 }
 
 :root { color-scheme: dark; }
-html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.75rem; }
+@media (min-width: 48rem) { html { scroll-padding-top: 7.5rem; } }
 body { background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 .wheel { animation: wheel 1.6s ease-in-out infinite; }

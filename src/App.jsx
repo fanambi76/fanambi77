@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
-import { FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp, FaPhone, FaLocationDot, FaMoon, FaSun, FaGlobe, FaBars, FaXmark, FaUser, FaWrench, FaFlask, FaFolderOpen, FaGraduationCap, FaShieldHalved, FaFileLines, FaNetworkWired, FaCode, FaBuildingColumns, FaReact, FaDownload } from 'react-icons/fa6'
+import { useEffect, useRef, useState } from 'react'
+import { FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp, FaPhone, FaLocationDot, FaMoon, FaSun, FaGlobe, FaBars, FaXmark, FaUser, FaWrench, FaFlask, FaFolderOpen, FaGraduationCap, FaShieldHalved, FaFileLines, FaNetworkWired, FaCode, FaBuildingColumns, FaReact, FaDownload, FaChevronDown, FaRobot } from 'react-icons/fa6'
 import { SiTailwindcss } from 'react-icons/si'
 import { profile, ui, skills, alerts, techniques, projects, education } from './data.js'
 
 const icons = { about: FaUser, skills: FaWrench, lab: FaFlask, projects: FaFolderOpen, education: FaGraduationCap, contact: FaEnvelope }
-const skillIcons = { shield: FaShieldHalved, logs: FaFileLines, network: FaNetworkWired, code: FaCode }
+const skillIcons = { shield: FaShieldHalved, logs: FaFileLines, network: FaNetworkWired, code: FaCode, robot: FaRobot }
 const wrap = 'mx-auto w-full max-w-5xl px-5'
 const card = 'rounded-3xl border-2 border-line bg-panel p-6 md:p-8'
 const pill = 'rounded-full border border-line px-4 py-2 text-sm'
@@ -21,6 +21,16 @@ function usePref(key, fallback) {
 
 function go(e, id) { e.preventDefault(); document.getElementById(id)?.scrollIntoView() }
 
+// Défilement calculé sous l'en-tête, après la fermeture du menu
+function goTo(id) {
+  requestAnimationFrame(() => {
+    const target = document.getElementById(id)
+    const header = document.querySelector('header')
+    if (!target || !header) return
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - header.offsetHeight, behavior: 'smooth' })
+  })
+}
+
 const Socials = ({ spread }) => (
   <div className={spread ? 'flex justify-around' : 'flex justify-center gap-8'}>
     {socials.map(([label, href, Icon]) => (
@@ -36,6 +46,34 @@ function Loader() {
         <div className="absolute inset-0 animate-spin rounded-full border-4 border-line border-t-accent" />
         <FaShieldHalved className="text-4xl text-accent" />
       </div>
+    </div>
+  )
+}
+
+function CvMenu({ t }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    const close = (e) => { if (e.key === 'Escape' || (e.type === 'pointerdown' && !ref.current.contains(e.target))) setOpen(false) }
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('keydown', close)
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', close) }
+  }, [open])
+  return (
+    <div ref={ref} className="relative">
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-2 rounded-2xl border-2 border-violet px-6 py-3 font-semibold text-accent">
+        <FaDownload />{t.cvBtn}<FaChevronDown className={`text-xs transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div className="absolute left-1/2 top-full z-10 mt-2 w-full min-w-52 -translate-x-1/2 overflow-hidden rounded-2xl border-2 border-line bg-panel">
+          {[['fr', 'FR', t.cvFr], ['en', 'EN', t.cvEn]].map(([key, code, label]) => (
+            <a key={key} href={profile.cv[key]} download={`CV-Fanambinantsoa-Haja-${code}.pdf`} onClick={() => setOpen(false)} className="flex items-center justify-center gap-2 px-4 py-3 hover:bg-violet hover:text-white">
+              <FaFileLines />{label}
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -57,10 +95,10 @@ function Header({ t, lang, setLang, theme, setTheme }) {
           <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label={t.menu} className="p-2 text-2xl text-accent md:hidden">{open ? <FaXmark /> : <FaBars />}</button>
         </div>
       </div>
-      <nav className={`${open ? 'flex' : 'hidden'} mx-auto w-fit flex-col gap-5 pb-5 md:flex md:flex-row md:gap-7 md:pb-3`}>
+      <nav className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-full flex-col items-center gap-1 border-b-4 border-line bg-ink py-5 md:static md:flex md:flex-row md:justify-center md:gap-7 md:border-0 md:pb-3 md:pt-0`}>
         {Object.entries(t.nav).map(([id, label]) => {
           const Icon = icons[id]
-          return <a key={id} href={`#${id}`} onClick={(e) => { go(e, id); setOpen(false) }} className="flex items-center gap-2 hover:text-accent"><Icon className="text-accent" />{label}</a>
+          return <button key={id} type="button" data-target={id} onClick={() => { setOpen(false); goTo(id) }} className="flex w-full cursor-pointer items-center justify-center gap-2 py-2 hover:text-accent md:w-auto md:py-0"><Icon className="text-accent" />{label}</button>
         })}
       </nav>
     </header>
@@ -153,7 +191,6 @@ export default function App() {
       <Header t={t} lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
       <main>
         <section id="home" className={`${wrap} py-16 text-center`}>
-          <img src={profile.photo} alt={profile.name} width="224" height="224" className="mx-auto mb-8 h-56 w-56 rounded-full border-4 border-violet object-cover object-top" />
           <h1 className="text-4xl font-bold md:text-6xl">{profile.name}</h1>
           <p className="mt-5 text-2xl font-semibold text-accent">SOC Analyst N1</p>
           <p className={`${pill} mt-6 inline-block text-accent`}>● {t.available}</p>
@@ -163,9 +200,10 @@ export default function App() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <a href="#contact" onClick={(e) => go(e, 'contact')} className="rounded-2xl bg-violet px-6 py-3 font-semibold text-white">{t.contactBtn}</a>
             <a href="#projects" onClick={(e) => go(e, 'projects')} className="rounded-2xl border border-line px-6 py-3 font-semibold text-accent">{t.projectsBtn}</a>
-            <a href={profile.cv[lang]} download={`CV-Fanambinantsoa-Haja-${lang.toUpperCase()}.pdf`} className="flex items-center gap-2 rounded-2xl border-2 border-violet px-6 py-3 font-semibold text-accent"><FaDownload />{t.cvBtn}</a>
+            <CvMenu t={t} />
           </div>
-          <p className="mt-12 text-sm">{t.scroll}</p>
+          <img src={profile.photo} alt={profile.name} width="720" height="720" className="mx-auto mt-10 aspect-square w-4/5 max-w-sm rounded-full border-4 border-line object-cover" />
+          <p className="mt-10 text-sm">{t.scroll}</p>
           <div className="mx-auto mt-3 flex h-12 w-7 justify-center rounded-full border-2 border-line pt-2"><span className="wheel block h-2 w-1.5 rounded-full bg-accent" /></div>
         </section>
 
