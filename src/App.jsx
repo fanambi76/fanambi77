@@ -149,24 +149,14 @@ function Lab({ t, lang }) {
   )
 }
 
-function ContactForm({ t }) {
-  // Sans serveur : le message s'ouvre, prérempli, dans l'application e-mail du visiteur
-  function submit(e) {
-    e.preventDefault()
-    const d = new FormData(e.target)
-    const subject = encodeURIComponent(`Portfolio : message de ${d.get('name')}`)
-    const body = encodeURIComponent(`${d.get('message')}\n\n${d.get('name')}\n${d.get('email')}`)
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
-  }
-  const field = 'mt-2 w-full rounded-xl border border-line bg-transparent px-4 py-3'
+function ContactCall({ t }) {
+  const btn = 'flex items-center justify-center gap-2 rounded-2xl px-6 py-3 font-semibold'
   return (
-    <form name="contact" onSubmit={submit} className={card}>
-      <label className="block">{t.name} *<input name="name" required placeholder={t.namePh} className={field} /></label>
-      <label className="mt-5 block">{t.mail} *<input name="email" type="email" required placeholder={t.mailPh} className={field} /></label>
-      <label className="mt-5 block">{t.message} *<textarea name="message" required rows="5" placeholder={t.messagePh} className={field} /></label>
-      <div className="mt-5 text-right"><button className="rounded-xl bg-violet px-6 py-3 font-semibold text-white">{t.send}</button></div>
-      <p className="mt-3 text-sm text-mute">{t.mailNote} <a className="text-accent underline" href={`mailto:${profile.email}`}>{profile.email}</a></p>
-    </form>
+    <div className={`${card} flex flex-col justify-center text-center`}>
+      <p className="text-xl">{t.contactCall}</p>
+      <a href={`mailto:${profile.email}?subject=${encodeURIComponent(t.subject)}`} className={`${btn} mt-8 bg-violet text-white`}><FaEnvelope />{t.byMail}</a>
+      <a href={profile.whatsapp} target="_blank" rel="noreferrer" className={`${btn} mt-4 border-2 border-violet text-accent`}><FaWhatsapp />{t.byWhatsapp}</a>
+    </div>
   )
 }
 
@@ -256,9 +246,9 @@ export default function App() {
           </div>
         </Section>
 
-        <Section id="contact" title={t.contactTitle} intro={t.contactIntro}>
+        <Section id="contact" title={t.contactTitle}>
           <div className="grid gap-5 md:grid-cols-2">
-            <ContactForm t={t} />
+            <ContactCall t={t} />
             <div className="grid gap-5">
               {[[FaEnvelope, 'E-mail', profile.email, `mailto:${profile.email}`], [FaPhone, t.phone, profile.phone, `tel:${profile.phone.replace(/\s/g, '')}`], [FaLocationDot, t.location, profile.location]].map(([Icon, label, value, href]) => (
                 <div key={label} className={`${card} grid place-items-center text-center`}>
