@@ -1,4 +1,4 @@
-import { SiGit, SiLinux, SiKalilinux, SiPython, SiGnubash, SiDocker, SiAnsible, SiTerraform, SiGrafana, SiVagrant, SiClaude, SiX } from 'react-icons/si'
+import { SiGit, SiLinux, SiKalilinux, SiPython, SiGnubash, SiDocker, SiAnsible, SiTerraform, SiGrafana, SiVagrant, SiClaude, SiX, SiQemu, SiVmware } from 'react-icons/si'
 import { FaShieldHalved, FaFireFlameCurved, FaNetworkWired, FaCrosshairs, FaFileShield, FaClipboardList, FaEye, FaDesktop, FaBan } from 'react-icons/fa6'
 
 // [logo, couleur]. Sans couleur : suit la couleur d'accent du thème.
@@ -24,6 +24,9 @@ const icons = {
   Python: [SiPython, '#3776ab'],
   Bash: [SiGnubash, '#4eaa25'],
   Docker: [SiDocker, '#2496ed'],
+  'QEMU/KVM': [SiQemu, '#ff6600'],
+  VMware: [SiVmware],
+  GNS3: [FaNetworkWired],
   Ansible: [SiAnsible],
   Terraform: [SiTerraform, '#844fba'],
   Vagrant: [SiVagrant, '#1868f2'],

@@ -71,8 +71,9 @@ export const ui = {
 export const skills = [
   { icon: 'shield', title: { fr: 'Détection et SIEM', en: 'Detection and SIEM' }, items: ['Wazuh', 'Sigma', 'MITRE ATT&CK', 'Playbooks'] },
   { icon: 'logs', title: { fr: 'Logs et télémétrie', en: 'Logs and telemetry' }, items: ['auditd', 'Sysmon for Linux', 'Grafana Loki', 'Promtail'] },
-  { icon: 'network', title: { fr: 'Systèmes et réseau', en: 'Systems and networking' }, items: ['Linux (Debian, Kali)', 'DHCP', 'VLAN', 'VLSM', 'UFW', 'Fail2Ban'] },
-  { icon: 'code', title: { fr: 'Scripts et automatisation', en: 'Scripting and automation' }, items: ['Python', 'Bash', 'Docker', 'Ansible', 'Terraform', 'Git'] },
+  { icon: 'network', title: { fr: 'Systèmes et réseau', en: 'Systems and networking' }, items: ['Linux (Debian, Kali)', 'GNS3', 'DHCP', 'VLAN', 'VLSM', 'UFW', 'Fail2Ban'] },
+  { icon: 'code', title: { fr: 'Scripts et automatisation', en: 'Scripting and automation' }, items: ['Python', 'Bash', 'Ansible'] },
+  { icon: 'server', title: { fr: 'Virtualisation et conteneurisation', en: 'Virtualization and containerization' }, items: ['QEMU/KVM', 'VMware', 'Docker'] },
   { icon: 'robot', title: { fr: 'Assistants virtuels (IA)', en: 'AI assistants' }, items: ['Claude', 'Grok'] },
 ]
 
