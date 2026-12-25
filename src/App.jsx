@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp, FaPhone, FaLocationDot, FaMoon, FaSun, FaGlobe, FaBars, FaXmark, FaUser, FaWrench, FaFlask, FaFolderOpen, FaGraduationCap, FaShieldHalved, FaFileLines, FaNetworkWired, FaCode, FaBuildingColumns, FaReact, FaDownload, FaChevronDown, FaRobot } from 'react-icons/fa6'
 import { SiTailwindcss } from 'react-icons/si'
 import { profile, ui, skills, alerts, techniques, projects, education } from './data.js'
+import { ToolIcon } from './icons.jsx'
 
 const icons = { about: FaUser, skills: FaWrench, lab: FaFlask, projects: FaFolderOpen, education: FaGraduationCap, contact: FaEnvelope }
 const skillIcons = { shield: FaShieldHalved, logs: FaFileLines, network: FaNetworkWired, code: FaCode, robot: FaRobot }
@@ -149,29 +150,22 @@ function Lab({ t, lang }) {
 }
 
 function ContactForm({ t }) {
-  const [state, setState] = useState('idle')
-  async function submit(e) {
+  // Sans serveur : le message s'ouvre, prérempli, dans l'application e-mail du visiteur
+  function submit(e) {
     e.preventDefault()
-    setState('sending')
-    try {
-      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(e.target)).toString() })
-      if (!res.ok) throw new Error(res.status)
-      e.target.reset()
-      setState('sent')
-    } catch { setState('failed') }
+    const d = new FormData(e.target)
+    const subject = encodeURIComponent(`Portfolio : message de ${d.get('name')}`)
+    const body = encodeURIComponent(`${d.get('message')}\n\n${d.get('name')}\n${d.get('email')}`)
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
   }
   const field = 'mt-2 w-full rounded-xl border border-line bg-transparent px-4 py-3'
   return (
     <form name="contact" onSubmit={submit} className={card}>
-      <input type="hidden" name="form-name" value="contact" />
       <label className="block">{t.name} *<input name="name" required placeholder={t.namePh} className={field} /></label>
       <label className="mt-5 block">{t.mail} *<input name="email" type="email" required placeholder={t.mailPh} className={field} /></label>
       <label className="mt-5 block">{t.message} *<textarea name="message" required rows="5" placeholder={t.messagePh} className={field} /></label>
-      <div className="mt-5 text-right"><button disabled={state === 'sending'} className="rounded-xl bg-violet px-6 py-3 font-semibold text-white disabled:opacity-60">{state === 'sending' ? t.sending : t.send}</button></div>
-      <p className="mt-3 text-sm" role="status">
-        {state === 'sent' && t.sent}
-        {state === 'failed' && <>{t.failed} <a className="text-accent underline" href={`mailto:${profile.email}`}>{profile.email}</a></>}
-      </p>
+      <div className="mt-5 text-right"><button className="rounded-xl bg-violet px-6 py-3 font-semibold text-white">{t.send}</button></div>
+      <p className="mt-3 text-sm text-mute">{t.mailNote} <a className="text-accent underline" href={`mailto:${profile.email}`}>{profile.email}</a></p>
     </form>
   )
 }
@@ -219,7 +213,7 @@ export default function App() {
                 <div key={s.icon} className={card}>
                   <Icon className="text-5xl text-accent" />
                   <h3 className="mt-3 text-lg font-semibold">{s.title[lang]}</h3>
-                  <div className="mt-5 flex flex-wrap gap-2">{s.items.map((i) => <span key={i} className={pill}>{i}</span>)}</div>
+                  <div className="mt-5 flex flex-wrap gap-2">{s.items.map((i) => <span key={i} className={`${pill} flex items-center gap-2`}><ToolIcon name={i} />{i}</span>)}</div>
                 </div>
               )
             })}
@@ -234,7 +228,7 @@ export default function App() {
               <article key={p.name} className={`${card} flex flex-col`}>
                 <h3 className="text-xl font-semibold">{p.name}</h3>
                 <p className="mt-3 text-mute">{p[lang]}</p>
-                <div className="mt-4 flex flex-wrap gap-2">{p.tags.map((x) => <span key={x} className={pill}>{x}</span>)}</div>
+                <div className="mt-4 flex flex-wrap gap-2">{p.tags.map((x) => <span key={x} className={`${pill} flex items-center gap-2`}><ToolIcon name={x} />{x}</span>)}</div>
                 <a href={p.repo} target="_blank" rel="noreferrer" className="mt-auto flex items-center gap-2 pt-5 text-accent underline underline-offset-4"><FaGithub />{t.repo}</a>
               </article>
             ))}
@@ -250,6 +244,7 @@ export default function App() {
               <li key={e.years} className="relative">
                 <span aria-hidden className="absolute -left-9 top-1/2 h-2 w-9 bg-violet" />
                 <div className={card}>
+                  <img src={e.logo} alt={`Logo ${e.school}`} width="96" height="96" className="mb-4 h-24 w-24 rounded-2xl bg-white p-1" />
                   <p className="font-mono text-accent">{e.years}{e.ongoing && ` · ${t.ongoing}`}</p>
                   <h3 className="mt-2 text-xl font-semibold">{e[lang].title}</h3>
                   <p className="mt-2 flex items-center gap-2"><FaBuildingColumns className="text-accent" />{e.school}</p>

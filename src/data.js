@@ -2,6 +2,9 @@ import photo from './assets/photo-ronde.jpg'
 import cvFr from './assets/CV-Fanambinantsoa-Haja-FR.pdf'
 import cvEn from './assets/CV-Fanambinantsoa-Haja-EN.pdf'
 
+import logoAsja from './assets/logo-asja.jpg'
+import logoLycee from './assets/logo-lycee.jpg'
+
 const GH = 'https://github.com/fanambi76'
 const TH = `${GH}/threat-hunting-linux-lab`
 
@@ -38,7 +41,7 @@ export const ui = {
     educationTitle: 'Formation', ongoing: 'En cours',
     contactTitle: 'Contact', contactIntro: 'Vous proposez un stage ? Écrivez-moi.',
     name: 'Nom', namePh: 'Votre nom complet', mail: 'Adresse e-mail', mailPh: 'Votre adresse e-mail', message: 'Message', messagePh: 'Écrivez votre message ici…',
-    send: 'Envoyer', sending: 'Envoi…', sent: 'Message envoyé. Merci !', failed: 'L’envoi a échoué. Écrivez-moi à',
+    send: 'Envoyer', mailNote: 'Le message s’ouvre dans votre application e-mail. Sinon, écrivez à',
     phone: 'Téléphone', location: 'Localisation', built: 'Développé avec', theme: 'Changer de thème', menu: 'Menu',
   },
   en: {
@@ -60,7 +63,7 @@ export const ui = {
     educationTitle: 'Education', ongoing: 'In progress',
     contactTitle: 'Contact', contactIntro: 'Offering an internship? Write to me.',
     name: 'Name', namePh: 'Your full name', mail: 'Email address', mailPh: 'Your email address', message: 'Message', messagePh: 'Write your message here…',
-    send: 'Send', sending: 'Sending…', sent: 'Message sent. Thank you!', failed: 'Sending failed. Email me at',
+    send: 'Send', mailNote: 'The message opens in your email app. Otherwise, write to',
     phone: 'Phone', location: 'Location', built: 'Built with', theme: 'Switch theme', menu: 'Menu',
   },
 }
@@ -102,13 +105,13 @@ export const projects = [
 ]
 
 export const education = [
-  { years: '2026 - 2027', ongoing: true, school: 'ASJA Antsirabe',
+  { years: '2026 - 2027', ongoing: true, school: 'ASJA Antsirabe', logo: logoAsja,
     fr: { title: 'Licence L3 en Réseaux Informatiques / Télécommunications', text: 'Troisième année de licence, en cours.' },
     en: { title: 'Bachelor’s year 3 in Computer Networks / Telecommunications', text: 'Third year of the bachelor’s degree, in progress.' } },
-  { years: '2024 - 2026', school: 'ASJA Antsirabe',
+  { years: '2024 - 2026', school: 'ASJA Antsirabe', logo: logoAsja,
     fr: { title: 'Informatique (tronc commun)', text: 'Étude fondamentale en informatique : parcours commun aux filières Développement d’applications, Télécommunications et Génie industriel.' },
     en: { title: 'Computer science (common core)', text: 'Computer science fundamentals, shared by the Application Development, Telecommunications and Industrial Engineering tracks.' } },
-  { years: '2022 - 2023', school: 'Lycée Antanifotsy',
+  { years: '2022 - 2023', school: 'Lycée Antanifotsy', logo: logoLycee,
     fr: { title: 'Baccalauréat scientifique (série S)', text: 'Diplôme de fin d’études secondaires, filière scientifique.' },
     en: { title: 'Science baccalaureate (series S)', text: 'Secondary school diploma, science track.' } },
 ]
