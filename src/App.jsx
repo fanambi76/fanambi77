@@ -154,7 +154,7 @@ function ContactCall({ t }) {
   return (
     <div className={`${card} flex flex-col justify-center text-center`}>
       <p className="text-xl">{t.contactCall}</p>
-      <a href={`mailto:${profile.email}?subject=${encodeURIComponent(t.subject)}`} className={`${btn} mt-8 bg-violet text-white`}><FaEnvelope />{t.byMail}</a>
+      <a href={`mailto:${profile.email}?subject=${encodeURIComponent(t.subject)}`} className={`${btn} mt-8 border-2 border-violet text-accent`}><FaEnvelope />{t.byMail}</a>
       <a href={profile.whatsapp} target="_blank" rel="noreferrer" className={`${btn} mt-4 border-2 border-violet text-accent`}><FaWhatsapp />{t.byWhatsapp}</a>
     </div>
   )
