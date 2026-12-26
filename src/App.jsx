@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp, FaPhone, FaLocationDot, FaMoon, FaSun, FaGlobe, FaBars, FaXmark, FaUser, FaWrench, FaFlask, FaFolderOpen, FaGraduationCap, FaShieldHalved, FaFileLines, FaNetworkWired, FaCode, FaBuildingColumns, FaReact, FaDownload, FaChevronDown, FaRobot, FaServer } from 'react-icons/fa6'
+import { FaGithub, FaLinkedin, FaEnvelope, FaWhatsapp, FaPhone, FaLocationDot, FaMoon, FaSun, FaGlobe, FaBars, FaXmark, FaUser, FaWrench, FaFlask, FaFolderOpen, FaGraduationCap, FaShieldHalved, FaFileLines, FaNetworkWired, FaCode, FaBuildingColumns, FaReact, FaDownload, FaChevronDown, FaRobot, FaServer, FaLinux } from 'react-icons/fa6'
 import { SiTailwindcss } from 'react-icons/si'
 import { profile, ui, skills, alerts, techniques, projects, education } from './data.js'
 import { ToolIcon } from './icons.jsx'
 
 const icons = { about: FaUser, skills: FaWrench, lab: FaFlask, projects: FaFolderOpen, education: FaGraduationCap, contact: FaEnvelope }
-const skillIcons = { shield: FaShieldHalved, logs: FaFileLines, network: FaNetworkWired, code: FaCode, robot: FaRobot, server: FaServer }
+const skillIcons = { shield: FaShieldHalved, logs: FaFileLines, network: FaNetworkWired, code: FaCode, robot: FaRobot, server: FaServer, linux: FaLinux }
 const wrap = 'mx-auto w-full max-w-5xl px-5'
 const card = 'rounded-3xl border-2 border-line bg-panel p-6 md:p-8'
 const pill = 'rounded-full border border-line px-4 py-2 text-sm'

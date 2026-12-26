@@ -1,4 +1,4 @@
-import { SiGit, SiLinux, SiKalilinux, SiPython, SiGnubash, SiDocker, SiAnsible, SiTerraform, SiGrafana, SiVagrant, SiClaude, SiX, SiQemu, SiVmware } from 'react-icons/si'
+import { SiGit, SiLinux, SiKalilinux, SiDebian, SiUbuntu, SiPython, SiGnubash, SiDocker, SiAnsible, SiTerraform, SiGrafana, SiVagrant, SiClaude, SiX, SiQemu, SiVmware } from 'react-icons/si'
 import { FaShieldHalved, FaFireFlameCurved, FaNetworkWired, FaCrosshairs, FaFileShield, FaClipboardList, FaEye, FaDesktop, FaBan } from 'react-icons/fa6'
 
 // [logo, couleur]. Sans couleur : suit la couleur d'accent du thème.
@@ -15,7 +15,10 @@ const icons = {
   Loki: [SiGrafana, '#f46800'],
   Grafana: [SiGrafana, '#f46800'],
   Promtail: [SiGrafana, '#f46800'],
-  'Linux (Debian, Kali)': [SiLinux],
+  Linux: [SiLinux],
+  Debian: [SiDebian, '#d70a53'],
+  'Kali Linux': [SiKalilinux, '#557c94'],
+  Ubuntu: [SiUbuntu, '#e95420'],
   DHCP: [FaNetworkWired],
   VLAN: [FaNetworkWired],
   VLSM: [FaNetworkWired],
