@@ -203,7 +203,7 @@ export default function App() {
                 <div key={s.icon} className={card}>
                   <Icon className="text-5xl text-accent" />
                   <h3 className="mt-3 text-lg font-semibold">{s.title[lang]}</h3>
-                  <div className="mt-5 flex flex-wrap gap-2">{s.items.map((i) => <span key={i} className={`${pill} flex items-center gap-2`}><ToolIcon name={i} />{i}</span>)}</div>
+                  <div className="mt-5 flex flex-wrap gap-2">{s.items.map((i) => { const name = i[lang] || i; return <span key={name} className={`${pill} flex items-center gap-2`}><ToolIcon name={i.fr || i} />{name}</span> })}</div>
                 </div>
               )
             })}

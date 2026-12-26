@@ -27,6 +27,8 @@ const icons = {
   'QEMU/KVM': [SiQemu, '#ff6600'],
   VMware: [SiVmware],
   GNS3: [FaNetworkWired],
+  Routage: [FaNetworkWired],
+  ACL: [FaBan],
   Ansible: [SiAnsible],
   Terraform: [SiTerraform, '#844fba'],
   Vagrant: [SiVagrant, '#1868f2'],
